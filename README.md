@@ -65,17 +65,3 @@ Huber 的阈值取初始最小二乘残差 MAD 的 1.4826 × 1.345 倍，设置�
 node --test tests/analysis.test.js
 ```
 
-## 上传 GitHub
-
-新建仓库（建议仓库名 `calibra`），解压项目并把包含 index.html 的目录中的所有文件和子目录上传到仓库根目录。也可在该目录使用以下命令；先将 YOUR_NAME 替换为自己的 GitHub 用户名，目标仓库应为空。
-
-```sh
-git init
-git add .
-git commit -m "Add offline calibration workbench"
-git branch -M main
-git remote add origin https://github.com/YOUR_NAME/calibra.git
-git push -u origin main
-```
-
-项目由普通静态文件组成，也可用 GitHub Pages 托管根目录。公开仓库中只放可公开的数据。

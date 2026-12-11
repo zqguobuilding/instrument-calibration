@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calibra · 仪器校准工作台</title><link rel="stylesheet" href="style.css">
+<header><b><i>∿</i> Calibra</b><span>数值分析实验室</span></header>
+<main><section class="intro"><div><h1>仪器校准工作台</h1><p>从成对测量值拟合校准曲线，比较模型误差，再换算新的仪器读数。</p></div><div class="actions"><button id="sample">载入示例</button><label class="primary" tabindex="0" role="button" id="pick">导入 CSV<input hidden type="file" id="file" accept=".csv,text/csv"></label></div></section>
+<p class="msg" id="status" role="status"></p>
+<section class="grid"><article><div class="top"><div><small>CALIBRATION CURVE</small><h2>校准曲线</h2></div><select id="method" aria-label="查看拟合模型"></select></div><div id="plot"></div><div class="legend"><span>● 观测点</span><strong>━ 拟合曲线</strong></div></article>
+<article class="calc"><small>READOUT</small><h2>读数换算</h2><label for="reading">输入仪器读数</label><input id="reading" type="number" step="any"><p class="sub" id="range"></p><div class="result"><span>校准估计值</span><output id="output"></output></div><p id="formula"></p></article></section>
+<section class="grid"><article><small>VALIDATION</small><h2>模型验证</h2><p>同一标准值的重复测量归入同一折，按五折验证 MAE 推荐模型。</p><div class="scroll"><table><thead><tr><th>模型</th><th>平均绝对误差</th><th>均方根误差</th></tr></thead><tbody id="scores"></tbody></table></div></article>
+<article><small>RESIDUALS</small><h2>误差最大的观测</h2><p>按所选模型的折外预测绝对误差排序，显示前五条。</p><table><thead><tr><th>仪器读数</th><th>标准值</th><th>预测 − 标准</th></tr></thead><tbody id="outliers"></tbody></table></article></section>
+<footer><span>CSV 格式：reading,reference · 至少 5 种标准值</span><div><a href="examples/scale.csv" download>下载示例</a><button id="export">导出验证明细</button></div></footer></main><script src="analysis.js"></script><script src="demo.js"></script><script src="ui.js"></script></html>
